@@ -1,6 +1,3 @@
-#ifndef DESCENT_ANALYSIS_H
-#define DESCENT_ANALYSIS_H
-
 #include <iostream>
 #include <cmath>
 
@@ -81,4 +78,40 @@ inline int calculateStabilityIndex(double ELR) {
 
 }
 
-#endif
+int main()
+{
+   double cansatAltitude;
+
+
+   double cansatRelativeHumidity;
+
+
+   double cansatTemperature;
+
+
+
+
+   double dewPoint;
+   dewPoint = dewPointCalculator(cansatRelativeHumidity, cansatTemperature);
+
+
+   double cloudLevel;
+   cloudLevel = cloudBaseLevel(temperature, dewPoint);
+
+
+   double cansatDPressure;
+   double cansatDTemperature;
+
+
+   cansatDPressure = deltaAltitude();
+   cansatDTemperature = deltaTemperature();
+
+
+   double ELR;
+   ELR = environmentalLapseRate(cansatDPressure, cansatDTemperature);
+
+
+   int stabilityIndex = calculateStabilityIndex(ELR);
+
+
+}
