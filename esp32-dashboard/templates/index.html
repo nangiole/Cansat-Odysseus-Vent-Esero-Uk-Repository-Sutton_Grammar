@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+
+    
+<head>
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<title>
+    CanSat | SGS
+</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="logo2.png">
+</head>
+<body>
+    <h1>
+          Academix.
+    </h1>
+    <div class="S">
+      <h4>
+        Sutton Grammar
+      </h4>
+    </div>
+    
+    <h2>
+      Can<div class="Blue">Sat</div> 
+    </h2>
+    <h3>
+      SGS 2026-2027
+    </h3>
+    
+    
+    <div class="Earth">
+    <img src="{{ url_for('static', filename='Earth.gif') }}">
+    </div>
+    <img src="{{ url_for('static', filename='Sattelite.gif') }}">
+    <div class="DATA">
+      <h2>
+        Our Data:
+      </h2>
+    </div>
+
+    <div class="charts">
+        <div class="chart-container">
+            <h3>Temperature</h3>
+            <canvas id="chart"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3>Pressure</h3>
+            <canvas id="chart2"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3>Groundstation Pressure</h3>
+            <canvas id="chart3"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3>Another Reading</h3>
+            <canvas id="chart4"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3>Another Reading</h3>
+            <canvas id="chart5"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3>Another Reading</h3>
+            <canvas id="chart6"></canvas>
+        </div>
+
+        <div class="chart-container">
+            <h3>Another Reading</h3>
+            <canvas id="chart7"></canvas>
+        </div>
+    </div>
+
+
+    
+</body>
+
+<style>
+  body {
+
+  min-height: 100vh;
+  background:
+    /* Purple glow (top left) */
+    radial-gradient(
+      circle at 15% -10%,
+      rgba(230, 107, 255, 0.55) 0%,
+      rgba(139, 92, 246, 0.25) 25%,
+      transparent 60%
+    ),
+
+    /* Blue glow (top right) */
+    radial-gradient(
+      circle at 85% -5%,
+      rgba(0, 251, 255, 0.5) 0%,
+      rgba(3, 166, 195, 0.2) 30%,
+      transparent 65%
+    ),
+
+    /* Large diagonal blend */
+    radial-gradient(
+      ellipse at 45% 0%,
+      rgba(99, 102, 241, 0.18) 0%,
+      transparent 70%
+    ),
+
+    /* Base */
+    #000;
+
+  background-repeat: no-repeat;
+  
+  
+}
+
+.DATA h2{
+    color: rgb(149, 207, 236);
+    font-size: 50px;
+    text-align: left;
+    margin-left: 500px;
+    font-weight: 100;
+
+}
+
+h1{
+   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+   font-size: 1px;
+   color: rgb(76, 76, 136);
+   background-color: rgb(255, 255, 255);
+   min-height: 80px;
+   border-radius: 30px;
+   opacity: 30%;
+   max-width: 40%;
+   min-width: 40%;
+   margin-left: 29%;
+    margin-top: 8%;
+   text-align: left;
+  position: relative;
+   
+   
+}
+
+h2{
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 110px;
+    text-align:  center;
+    font-weight: 900;
+    margin-left: -50%;
+}
+
+h3{
+    color: rgb(211, 187, 219);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 30px;
+    text-align:  center;
+    font-weight: 100;
+    margin-top: -100px;
+    margin-left: -40%;
+}
+
+img {
+  float: right;
+  margin-right: 12%;
+  margin-top:-23%;
+
+  
+}
+
+
+
+.Blue{
+  color: aquamarine;
+  margin-top: -150px;
+  margin-left: 380px;
+  text-shadow: 10px 10px 80px aqua;
+}
+
+.S h4{
+  color: white;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-weight: 100;
+  background-color: none;
+  text-align: center;
+  margin-bottom:0%;
+  text-shadow: 7px 1px 10px white;
+}
+
+
+.Earth img{
+  margin-left: 100%;
+  margin-top: -300px;
+}
+
+.chart{
+    margin-top: -100px;
+    display: flex;
+}
+.charts {
+           
+            gap: 20px;
+            width: 100%;
+        }
+
+        .chart-container {
+            flex: 1;
+            min-width: 0;
+        }
+
+        @media (max-width: 600px) {
+            .charts {
+                flex-direction: column;
+                display: flex;
+            }
+        }
+
+</style>
+    
+    
+
+    <script>
+       
+       const ctx = document.getElementById('chart');
+
+const chart = new Chart(ctx, {
+    type: 'line',
+
+    data: {
+        labels: [],
+
+        datasets: [{
+            label: 'Sensor Reading',
+            data: [],
+            borderColor: 'red',
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.2
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        animation: false,
+
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Time'
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: 'Groundstation temperature'
+                }
+            }
+        }
+    }
+});
+
+async function updateGraph() {
+
+    const response = await fetch('/data');
+    const readings = await response.json();
+
+    chart.data.labels = readings.map(
+        item => new Date(item.time * 1000)
+            .toLocaleTimeString()
+    );
+
+    chart.data.datasets[0].data = readings.map(
+        item => item.value
+    );
+
+    chart.update();
+}
+
+// Update every 500 milliseconds
+setInterval(updateGraph, 500);
+
+
+//Wagwan
+const ctx2 = document.getElementById('chart2');
+
+const chart2 = new Chart(ctx2, {
+    type: 'line',
+
+    data: {
+        labels: [],
+
+        datasets: [{
+            label: 'Sensor Reading',
+            data: [],
+            borderColor: 'blue',
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.2
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        animation: false,
+
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Time'
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: 'CanSat Temperature Graph'
+                }
+            }
+        }
+    }
+});
+
+async function updateGraph2() {
+
+    const response2 = await fetch('/data');
+    const readings2 = await response2.json();
+
+    chart2.data.labels = readings2.map(
+        item => new Date(item.time * 1000)
+            .toLocaleTimeString()
+    );
+
+    chart2.data.datasets[0].data = readings2.map(
+        item => item.value
+    );
+
+    chart2.update();
+}
+
+// Update every 500 milliseconds
+setInterval(updateGraph2, 500);
+
+//RIZZYRAJ
+
+const ctx3 = document.getElementById('chart3');
+
+const chart3 = new Chart(ctx3, {
+    type: 'line',
+
+    data: {
+        labels: [],
+
+        datasets: [{
+            label: 'Sensor Reading',
+            data: [],
+            borderColor: 'red',
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.2
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        animation: false,
+
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Time'
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: 'CanSat Pressure Graph'
+                }
+            }
+        }
+    }
+});
+
+async function updateGraph3() {
+
+    const response3 = await fetch('/data');
+    const readings3 = await response3.json();
+
+    chart3.data.labels = readings3.map(
+        item => new Date(item.time * 1000)
+            .toLocaleTimeString()
+    );
+
+    chart3.data.datasets[0].data = readings3.map(
+        item => item.value
+    );
+
+    chart3.update();
+}
+
+// Update every 500 milliseconds
+setInterval(updateGraph3, 500);
+
+//RIZZYRAJ
+
+const ctx4 = document.getElementById('chart3');
+
+const chart4 = new Chart(ctx4, {
+    type: 'line',
+
+    data: {
+        labels: [],
+
+        datasets: [{
+            label: 'Sensor Reading',
+            data: [],
+            borderColor: 'red',
+            borderWidth: 2,
+            pointRadius: 2,
+            tension: 0.2
+        }]
+    },
+
+    options: {
+        responsive: true,
+
+        animation: false,
+
+        scales: {
+            x: {
+                title: {
+                    display: true,
+                    text: 'Time'
+                }
+            },
+
+            y: {
+                title: {
+                    display: true,
+                    text: 'CanSat Pressure Graph'
+                }
+            }
+        }
+    }
+});
+
+async function updateGraph4() {
+
+    const response4 = await fetch('/data');
+    const readings4 = await response4.json();
+
+    chart4.data.labels = readings4.map(
+        item => new Date(item.time * 1000)
+            .toLocaleTimeString()
+    );
+
+    chart4.data.datasets[0].data = readings4.map(
+        item => item.value
+    );
+
+    chart4.update();
+}
+
+// Update every 500 milliseconds
+setInterval(updateGraph4, 500);
+
+
+        
+    </script>
+
+
+</body>
+
