@@ -18,7 +18,7 @@ def generate_data():
     except Exception as e:
         print(f"Could not open serial port: {e}")
         return
-
+ 
     while True:
         line = ser.readline().decode('utf-8', errors='replace').strip()
         if line:

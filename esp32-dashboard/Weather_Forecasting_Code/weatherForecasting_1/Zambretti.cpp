@@ -43,7 +43,7 @@ void readValueDeltaPressure(double &deltaPressure, double &finalPressure)
 
     // 4. Grab the very first reading (initial) and the latest reading (final)
     double initialPressure = pressures.front(); // First item in the list
-    double finalPressure = pressures.back();   // Last item in the list
+    finalPressure = pressures.back();   // Last item in the list
     // 5. Calculate Delta P
     deltaPressure = finalPressure - initialPressure;
     cout << "Initial Pressure: " << initialPressure << " hPa" << endl;
@@ -55,7 +55,7 @@ void readValueDeltaPressure(double &deltaPressure, double &finalPressure)
 double returnChangeInPressure() 
 {
     double deltaPressure;
-    double finalPressure
+    double finalPressure;
     readValueDeltaPressure(deltaPressure, finalPressure);
     return finalPressure;
 }
