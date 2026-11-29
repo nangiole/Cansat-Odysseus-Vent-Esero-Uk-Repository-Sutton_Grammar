@@ -3,7 +3,7 @@
 
 //this program has not made any attempt at all to try to read values from server.py
 //Zambretti.cpp has made a failed attmept at least to read values from server.py
-//Risheet will fix this problem and introduce less sloppy code in zambretti.cpp
+//ExamRevision will fix this problem and introduce less sloppy code in zambretti.cpp
 
 double dewPointCalculator(double relativeHumidity, double temperature)
 {

@@ -8,7 +8,7 @@ using namespace std;
 
 //dewPoint.cpp has not made any attempt at all to try to read values from server.py
 //Zambretti.cpp has made a failed attmept at least to read values from server.py
-//Risheet will fix this problem and introduce less sloppy code in zambretti.cpp
+//ExamRevision will fix this problem and introduce less sloppy code in zambretti.cpp
 
 //To calculate our zambretti index we need to use Sea level pressure not the pressure calculated by the BME280
 //This function uses a formula to convert the raw pressure into the sea level pressure
@@ -21,7 +21,7 @@ double rawToSeaLevelPressure(double p, double temperature, double altitude)
 }
 
 //readValueDeltaPressure() and returnChangeInPressure() are currently incorrectly coded and use an incorrect way of recieving the readings from server.py
-//Risheet, please change these
+//ExamRevision, please change these
 
 void readValueDeltaPressure(double &deltaPressure, double &finalPressure)
 {
@@ -62,7 +62,7 @@ void readValueDeltaPressure(double &deltaPressure, double &finalPressure)
 
 //A failed attempt to seperate the idea of reading values from server.py and the idea of processingt he pressure change
 //readValueDeltaPressure() and returnChangeInPressure() are currently incorrectly coded and use an incorrect way of recieving the readings from server.py
-//Risheet, please change these
+//ExamRevision, please change these
 
 double returnChangeInPressure() 
 {
