@@ -1,7 +1,11 @@
 #include <iostream>
 #include <cmath>
 
-inline double dewPointCalculator(double relativeHumidity, double temperature)
+//this program has not made any attempt at all to try to read values from server.py
+//Zambretti.cpp has made a failed attmept at least to read values from server.py
+//Risheet will fix this problem and introduce less sloppy code in zambretti.cpp
+
+double dewPointCalculator(double relativeHumidity, double temperature)
 {
     //an intermediate maths value that treats the temperature and relative humidity
     double dewpointFactor = (((17.27 * temperature)/(237.7 * temperature)) + log(relativeHumidity/100));
@@ -13,7 +17,7 @@ inline double dewPointCalculator(double relativeHumidity, double temperature)
 //double readCurrentAltitude(){}
 //double readCurrentRelativeHumidity(){}
 
-inline double deltaTemperature()
+double deltaTemperature()
 {
     //For the moment we are just setting random values, later on we will read values from the graphs produced by app.py
     double initialTemperature = 1000;
@@ -23,7 +27,7 @@ inline double deltaTemperature()
     //TODO!
 }
 
-inline double deltaAltitude()
+double deltaAltitude()
 {
     //For the moment we are just setting random values, later on we will read values from the graphs produced by app.py
     double initialTemperature = 1000;
@@ -33,19 +37,19 @@ inline double deltaAltitude()
     //TODO!
 }
 
-inline double environmentalLapseRate(double dPressure, double dAltitude)
+double environmentalLapseRate(double dPressure, double dAltitude)
 {
     double lapseRatePerMetre = -(dPressure/dAltitude);
     return 1000 * lapseRatePerMetre;
 }
 
 
-inline double cloudBaseLevel(double temperature, double dewPoint, double dPressure, double dAltitude)
+double cloudBaseLevel(double temperature, double dewPoint, double dPressure, double dAltitude)
 {
     return (temperature - dewPoint) * environmentalLapseRate(dPressure, dAltitude);
 }
 
-inline int calculateStabilityIndex(double ELR) {
+int calculateStabilityIndex(double ELR) {
     const double MALR = 6.0; // Moist adiabatic benchmark (°C/km)
     const double DALR = 9.8; // Dry adiabatic benchmark (°C/km)
     

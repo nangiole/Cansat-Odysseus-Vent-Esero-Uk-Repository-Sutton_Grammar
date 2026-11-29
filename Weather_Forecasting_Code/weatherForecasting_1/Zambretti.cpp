@@ -3,10 +3,15 @@
 #include <fstream>
 #include <vector>
 #include <string>
-#include "dewPoint.h"
 
 using namespace std;
 
+//dewPoint.cpp has not made any attempt at all to try to read values from server.py
+//Zambretti.cpp has made a failed attmept at least to read values from server.py
+//Risheet will fix this problem and introduce less sloppy code in zambretti.cpp
+
+//To calculate our zambretti index we need to use Sea level pressure not the pressure calculated by the BME280
+//This function uses a formula to convert the raw pressure into the sea level pressure
 double rawToSeaLevelPressure(double p, double temperature, double altitude)
 {
     double pO;
@@ -14,6 +19,9 @@ double rawToSeaLevelPressure(double p, double temperature, double altitude)
     pO = p * pow(step1, -5.257);
     return pO;
 }
+
+//readValueDeltaPressure() and returnChangeInPressure() are currently incorrectly coded and use an incorrect way of recieving the readings from server.py
+//Risheet, please change these
 
 void readValueDeltaPressure(double &deltaPressure, double &finalPressure)
 {
@@ -44,13 +52,17 @@ void readValueDeltaPressure(double &deltaPressure, double &finalPressure)
     // 4. Grab the very first reading (initial) and the latest reading (final)
     double initialPressure = pressures.front(); // First item in the list
     double finalPressure = pressures.back();   // Last item in the list
-    // 5. Calculate Delta P
+    // 5. Calculate the change in pressure across a long time (delta P)
     deltaPressure = finalPressure - initialPressure;
     cout << "Initial Pressure: " << initialPressure << " hPa" << endl;
     cout << "Final Pressure: " << finalPressure << " hPa" << endl;
     cout << "Calculated Delta P: " << deltaPressure << " hPa" << endl;
 
 }
+
+//A failed attempt to seperate the idea of reading values from server.py and the idea of processingt he pressure change
+//readValueDeltaPressure() and returnChangeInPressure() are currently incorrectly coded and use an incorrect way of recieving the readings from server.py
+//Risheet, please change these
 
 double returnChangeInPressure() 
 {
@@ -60,6 +72,7 @@ double returnChangeInPressure()
     return finalPressure;
 }
 
+//The following functions calculate whether the pressure is falling, rising, or steady depending on our delta pressure calculations above
 
 bool isPressureFalling(double deltaPressure)
 {
@@ -74,23 +87,6 @@ bool isPressureRising(double deltaPressure)
 bool isPressureSteady(double deltaPressure)
 {
     return (((isPressureFalling(deltaPressure)) == false) && (isPressureRising(deltaPressure) == false));
-}
-
-double index(double pO, double deltaPressure)
-{
-    if(isPressureFalling(deltaPressure) == true)
-    {
-        return 127 - (0.12 * pO);
-    }
-    else if(isPressureRising(deltaPressure) == true)
-    {
-        return 144 - (0.13 * pO);
-
-    }
-    else
-    {
-        return 185 - (0.16 * pO);
-    }
 }
 
 bool isEasternleyWind(double windDirection)
@@ -113,8 +109,23 @@ bool isWesternleyWind(double windDirection)
     return (windDirection >= 247.5) && (windDirection <= 292.5);
 }
 
-string zambrettiWeather(int zambrettiIndex, double deltaPressure, double windDirection)
+double index(double pO, double deltaPressure, double windDirection)
 {
+    double zambrettiIndex = 0;
+    if(isPressureFalling(deltaPressure) == true)
+    {
+        zambrettiIndex = 127 - (0.12 * pO);
+    }
+    else if(isPressureRising(deltaPressure) == true)
+    {
+        zambrettiIndex =  144 - (0.13 * pO);
+
+    }
+    else
+    {
+        zambrettiIndex =  185 - (0.16 * pO);
+    }
+
     if(isEasternleyWind(windDirection) || isWesternleyWind(windDirection))
     {
         zambrettiIndex += 1;
@@ -127,6 +138,12 @@ string zambrettiWeather(int zambrettiIndex, double deltaPressure, double windDir
     {
         zambrettiIndex -= 1;
     }
+    return zambrettiIndex;
+}
+
+string zambrettiWeather(int zambrettiIndex, double deltaPressure)
+{
+    //The zambretti index will be used in a switch statement to let us know what sort of weather there will be
 
     if(isPressureFalling(deltaPressure))
     {
@@ -241,9 +258,9 @@ int main()
     //Calculates the sea level equivalent pressure required for the zambretti formula
     pO = rawToSeaLevelPressure(p, temperature, altitude);
     //Zambretti Index gives us what sort of weather we have
-    int zambrettiIndex = (int)index(pO, deltaPressure);
-
-    cout<<zambrettiWeather(zambrettiIndex, deltaPressure, windDirection)<<endl;
+    int zambrettiIndex = (int)index(pO, deltaPressure, windDirection);
+    //This outputs to the screen with cout how the weather will be like according to the zambrettiWeather program using the zambretti index
+    cout<<zambrettiWeather(zambrettiIndex, deltaPressure)<<endl;
     
 
 }
