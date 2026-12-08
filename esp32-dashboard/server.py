@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, send_from_directory
 import threading
 import time
 import serial
@@ -14,7 +14,7 @@ def generate_data():
         time.sleep(2)
 
         while True:
-            line = ser.readline().decode('utf-8').strip()
+            line = ser.readline().decode('utf-8', errors='ignore').strip()
             if line:
                 try:
                     value = float(line)
@@ -37,11 +37,16 @@ def generate_data():
 @app.route("/")
 def home():
     return render_template("index.html")
+    
 
-@app.route("/data")
+@app.route('/zambretti')
+def home2():
+    # Serves Zambretti.cpp as a downloadable or viewable file from the 'static' folder
+    return send_from_directory('static', 'Zambretti.cpp')
+
+@app.route('/data')
 def get_data():
-      return jsonify(list(data))
-
+    return jsonify(list(data))
 if __name__ == "__main__":
     threading.Thread(
         target=generate_data,
