@@ -1,0 +1,7 @@
+// Example inside your Ground Station's loop()
+Serial.print("GRND,");
+Serial.print(gndPressure); Serial.print(",");
+Serial.print(gndTemp);     Serial.print(",");
+Serial.print(gndHumidity); Serial.print(",");
+Serial.print(windDir);     Serial.print(",");
+Serial.println(windSpeed); // println adds the \n at the end!

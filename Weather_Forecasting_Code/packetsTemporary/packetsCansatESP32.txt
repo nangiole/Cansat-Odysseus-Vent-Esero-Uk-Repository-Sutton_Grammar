@@ -1,0 +1,5 @@
+// Example inside your CanSat's loop()
+String packet = "SAT," + String(pressure) + "," + String(temp) + "," + String(humidity) + "," + String(altitude);
+LoRa.beginPacket();
+LoRa.print(packet);
+LoRa.endPacket();
